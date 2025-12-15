@@ -13,5 +13,8 @@ services:
       DB_NAME: backend
       DB_USER: salaa
       DB_PASSWORD: Kips254!
-      DB_HOST: host.docker.internal
+      #Use local MariaDB when offline
+      #DB_HOST: host.docker.internal
+      # Use AWS RDS when online
+      DB_HOST: learn-cloud-database-deployment.c4h0u6owsyl6.us-east-1.rds.amazonaws.com
       DB_PORT: 3306

@@ -4,6 +4,17 @@ from django.contrib.auth.hashers import make_password, check_password
 from .models import User  # your custom User model
 
 
+def home_view(request):
+    # Protect dashboard for logged-in users only
+    if not request.session.get("user_id"):
+        messages.warning(request, "Please login to access the dashboard.")
+        return redirect("login")
+    
+    context = {
+        "username": request.session.get("username")
+    }
+    return render(request, "accounts/home.html", context)
+
 def signup_view(request):
     if request.method == "POST":
         username = request.POST.get("username")

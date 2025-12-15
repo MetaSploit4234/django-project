@@ -82,19 +82,17 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # -----------------------------
 # Database (LOCAL)
 # -----------------------------
+#import os
 import os
 
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.getenv('DB_NAME', 'security'),
-        'USER': os.getenv('DB_USER', 'salaa'),
-        'PASSWORD': os.getenv('DB_PASSWORD', 'Kips254!'),
-        'HOST': os.getenv('DB_HOST', 'db'),
-        'PORT': os.getenv('DB_PORT', '3306'),
-        'OPTIONS': {
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-        },
+        'NAME': os.environ.get('DB_NAME', 'backend'),
+        'USER': os.environ.get('DB_USER', 'salaa'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', 'Kips254!'),
+        'HOST': os.environ.get('DB_HOST', 'host.docker.internal'),
+        'PORT': os.environ.get('DB_PORT', '3306'),
     }
 }
 
